@@ -695,6 +695,7 @@
     if (r.belowMin) notes.push(`Minimum project ${money(SITE.minProject)} applied.`);
     if (r.yearlyCare) notes.push(`Care billed yearly: ${money(r.yearlyCare)} (2 months free).`);
     notes.push('50% to start, 50% before launch. Subscriptions (platform, domain, email) are billed to you directly. Automations (chatbots, email/SMS, booking setup, SEO or ad tracking) are not included; the site is built ready to connect them.');
+    notes.push('Any feature not listed in this quote is costed separately and starts only after you approve the price.');
     doc.text(doc.splitTextToSize(clean(notes.join('  ')), R - L - 40), L + 20, ty + 86);
     y += 132;
     // market comparison
