@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Proposal — Design &amp; Development · Gipre Naparan</title>
+<meta name="claude:search" content="An interactive website design and development proposal with a scroll-animated 3D character, a process timeline and package pricing. A guided quote assistant asks questions in a chat, updates the price live and produces a downloadable PDF quote with the client's message. Dark tech design with a glowing dot grid, Geist type and an electric-blue accent, like a developer studio pitch site or pricing calculator.">
+<meta name="description" content="A professional business website for a fraction of agency prices, ready to connect to the tools you use. Build your own package and download your quote as a PDF.">
+<meta name="theme-color" content="#07090C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090C'/%3E%3Cpath d='M18 22l10 10-10 10' stroke='%234D9FFF' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 44h14' stroke='%23E9ECF1' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- preloader -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__term"><span>$ build website --for you</span><span>compiling <b id="loadNum">0</b>%</span></div>
+  <div class="loader__line"><i></i></div>
+</div>
+
+<!-- layers -->
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="links" aria-hidden="true"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="studio-labels" id="studioLabels" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+<div class="bubble" id="bubble" aria-live="polite"></div>
+
+<!-- nav -->
+<header class="nav">
+  <a href="#top" class="nav__mark" data-cursor="Top"><b>&gt;_</b>gipre naparan</a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#what" data-cursor="Go"><b>01</b>What you get</a>
+    <a href="#process" data-cursor="Go"><b>02</b>Process &amp; timeline</a>
+    <a href="#packages" data-cursor="Go"><b>03</b>Packages</a>
+    <a href="#build" data-cursor="Go"><b>04</b>Build yours</a>
+    <a href="#terms" data-cursor="Go"><b>05</b>Terms</a>
+  </nav>
+  <a href="#build" class="btn btn--small mag" data-cursor="Build">Get my quote <span class="nav__total" id="navTotal"></span></a>
+  <div class="nav__progress"><i id="progress"></i></div>
+</header>
+
+<nav class="srail" aria-label="Jump to section">
+  <a href="#top" data-sec="hero"><i></i><span>Intro</span></a>
+  <a href="#what" data-sec="what"><i></i><span>What you get</span></a>
+  <a href="#process" data-sec="process"><i></i><span>Process</span></a>
+  <a href="#timeline" data-sec="timeline"><i></i><span>Timeline</span></a>
+  <a href="#packages" data-sec="packages"><i></i><span>Packages</span></a>
+  <a href="#build" data-sec="build"><i></i><span>Build your quote</span></a>
+  <a href="#terms" data-sec="terms"><i></i><span>Terms</span></a>
+  <a href="#contact" data-sec="cta"><i></i><span>Get started</span></a>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" data-chapter="hero">
+  <div class="hero__meta"><span class="pill"><i></i>Proposal · Website design &amp; development</span><span id="today"></span></div>
+  <p class="hero__type" aria-hidden="true"><span class="hero__prompt">&gt;</span> <span id="typed">mobile-first design</span><i class="caret"></i></p>
+  <h1 class="hero__title"><span class="line">Website</span><span class="line dim">proposal.</span></h1>
+  <p class="hero__sub split">A professional business website for a fraction of agency prices — built on the platform you choose, and ready to connect to the tools you already use.</p>
+  <div class="hero__cta">
+    <a href="#build" class="btn mag" data-cursor="Build">Build your package</a>
+    <a href="#packages" class="btn btn--line hero__see" data-cursor="See">See the packages <i aria-hidden="true">→</i></a>
+  </div>
+  <div class="hero__studio" id="studio" aria-hidden="true"></div>
+  <div class="hero__stats">
+    <div><small>up to</small><b><span class="count" data-to="70">0</span>%</b><span data-tip="Compared with typical US freelancer quotes of about $2,000–$6,000 for a 5–15 page small-business site. Approximate; scope differs between providers.">less than a typical freelancer quote</span></div>
+    <div><small>up to</small><b><span class="count" data-to="88">0</span>%</b><span data-tip="Compared with typical agency projects of about $6,000–$20,000 or more. Approximate.">less than a typical agency project</span></div>
+    <div><small>hosting</small><b>$<span class="count" data-to="0">0</span></b><span data-tip="Only when the site lives in a GoHighLevel account you already pay for. WordPress or managed hosting has its own cost.">when built in your GoHighLevel account</span></div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"><span>scroll</span><i></i></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee__track">
+  <span>Mobile-first</span><i>/</i><span>Ready for your tools</span><i>/</i><span>Tracking-ready</span><i>/</i><span>SEO-friendly</span><i>/</i><span>60 days of free edits</span><i>/</i><span>You own it</span><i>/</i>
+  <span>Mobile-first</span><i>/</i><span>Ready for your tools</span><i>/</i><span>Tracking-ready</span><i>/</i><span>SEO-friendly</span><i>/</i><span>60 days of free edits</span><i>/</i><span>You own it</span><i>/</i>
+</div></div>
+
+<!-- 01 WHAT YOU GET -->
+<section class="sec what" id="what" data-chapter="what">
+  <div class="sec__head">
+    <div class="kick"><span class="sec__num">01</span>Overview</div><h2 class="split-h">What you get</h2>
+  </div>
+  <p class="lead split">A professional website on your own domain, designed around what your visitors need and built to turn them into calls and enquiries.</p>
+  <ol class="feats" id="feats"></ol>
+  <p class="scope-note"><b>Not part of this service</b>Automations such as AI chatbots, email or SMS sequences, booking workflows, CRM pipelines, and SEO or ad tracking. The site is built ready for them, so the tools you use (or your provider) can be connected.</p>
+</section>
+
+<!-- 02 PROCESS (horizontal) -->
+<section class="process" id="process" data-chapter="process">
+  <div class="process__pin">
+    <div class="process__head">
+      <div class="kick"><span class="sec__num">02</span>How it works</div><h2 class="split-h">Six steps, <span class="dim">no surprises.</span></h2>
+    </div>
+    <div class="process__track" id="track">
+      <article class="step"><span class="step__n">01</span><svg class="step__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><svg class="step__art art-disc" viewBox="0 0 132 76" aria-hidden="true"><path class="a-d" d="M8 14h84M8 28h64M8 42h92M8 56h56"/><circle class="a-f p1" cx="78" cy="14" r="3"/><circle class="a-f p2" cx="36" cy="42" r="3"/><circle class="a-f p3" cx="92" cy="42" r="3"/><g class="lens"><circle cx="0" cy="0" r="11"/><path d="M8 8l8 8"/></g></svg><h3>Discovery</h3><p>Goals, services, audience and the sites you like. One short call.</p><small>Day 1–2</small></article>
+      <article class="step"><span class="step__n">02</span><svg class="step__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><path d="M12 7v5M6 17v-2.5h12V17"/></svg><svg class="step__art art-map" viewBox="0 0 132 76" aria-hidden="true"><rect class="a-fs" x="52" y="6" width="28" height="15" rx="3"/><path class="draw" pathLength="1" d="M66 21v13M20 47V34h92v13M66 34v13"/><rect class="kid k1" x="6" y="47" width="28" height="15" rx="3"/><rect class="kid k2" x="52" y="47" width="28" height="15" rx="3"/><rect class="kid k3" x="98" y="47" width="28" height="15" rx="3"/><path class="a-d kid k3" d="M12 68h16M58 68h16M104 68h16"/></svg><h3>Sitemap</h3><p>The page list and the platform, agreed before anything is designed.</p><small>Day 2–4</small></article>
+      <article class="step"><span class="step__n">03</span><svg class="step__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><svg class="step__art art-des" viewBox="0 0 132 76" aria-hidden="true"><rect class="a-d" x="8" y="5" width="116" height="66" rx="5"/><path class="a-d" d="M8 16h116M15 10.5h.1M21 10.5h.1M27 10.5h.1"/><rect class="blk b1 a-fs" x="16" y="23" width="62" height="20" rx="2.5"/><rect class="blk b2" x="84" y="23" width="32" height="20" rx="2.5"/><path class="blk b3" d="M16 51h50M16 58h34"/><rect class="blk b4 a-f" x="84" y="50" width="32" height="11" rx="3"/><path class="cur" d="M0 0l0 11 3-3 2.5 5 2-1-2.5-5 4 0z"/></svg><h3>Design</h3><p>Home page design first, with two rounds of revisions.</p><small>Week 1</small></article>
+      <article class="step"><span class="step__n">04</span><svg class="step__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><svg class="step__art art-code" viewBox="0 0 132 76" aria-hidden="true"><path class="a-d" d="M8 10h.1M8 22h.1M8 34h.1M8 46h.1M8 58h.1M8 70h.1"/><rect class="ln l1 a-f" x="18" y="8" width="46" height="3.5" rx="1.75"/><rect class="ln l2" x="28" y="20" width="70" height="3.5" rx="1.75"/><rect class="ln l3 a-f" x="28" y="32" width="38" height="3.5" rx="1.75"/><rect class="ln l4" x="38" y="44" width="62" height="3.5" rx="1.75"/><rect class="ln l5" x="28" y="56" width="50" height="3.5" rx="1.75"/><rect class="ln l6 a-f" x="18" y="68" width="24" height="3.5" rx="1.75"/><rect class="caret-b" x="46" y="65" width="2.5" height="9" rx="1"/></svg><h3>Build</h3><p>All pages and forms, SEO-friendly, on your platform.</p><small>Week 1–4</small></article>
+      <article class="step"><span class="step__n">05</span><svg class="step__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><svg class="step__art art-rev" viewBox="0 0 132 76" aria-hidden="true"><rect class="a-d" x="8" y="6" width="14" height="14" rx="3.5"/><rect class="a-d" x="8" y="31" width="14" height="14" rx="3.5"/><rect class="a-d" x="8" y="56" width="14" height="14" rx="3.5"/><path class="a-d" d="M32 13h78M32 38h58M32 63h70"/><path class="tick t1" pathLength="1" d="M11 13.5l3 3 5.5-6.5"/><path class="tick t2" pathLength="1" d="M11 38.5l3 3 5.5-6.5"/><path class="tick t3" pathLength="1" d="M11 63.5l3 3 5.5-6.5"/></svg><h3>Review</h3><p>You click through everything. Two more rounds of changes.</p><small>Final week</small></article>
+      <article class="step"><span class="step__n">06</span><svg class="step__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 2 5.5 5.5 5 10l-2.5 3h-5L7 13c-.5-4.5 1.5-8 5-10z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M9.5 16.5L8 21l2.5-1.5M14.5 16.5L16 21l-2.5-1.5"/></svg><svg class="step__art art-go" viewBox="0 0 132 76" aria-hidden="true"><path class="a-d sk s1" d="M18 0v12"/><path class="a-d sk s2" d="M40 0v8"/><path class="a-d sk s3" d="M96 0v14"/><path class="a-d sk s4" d="M116 0v9"/><path class="a-d sk s5" d="M78 0v7"/><g transform="translate(46 4) scale(1.7)"><g class="rk"><path d="M12 3c3.500 2 5.500 5.500 5 10l-2.500 3h-5L7 13c-.5-4.500 1.500-8 5-10z"/><circle class="a-f" cx="12" cy="9.500" r="1.600"/><path d="M9.500 16L8 20.500l2.500-1.500M14.500 16L16 20.500l-2.500-1.500"/><path class="flame" d="M10.500 18.500l1.500 6 1.500-6"/></g></g></svg><h3>Launch</h3><p>Go live. Every page, form and link checked end to end.</p><small>Launch day</small></article>
+      <article class="step step--need"><h3 data-tip="Work starts once the deposit and these items arrive. Late content or feedback moves the launch date.">What I need from you</h3><ul><li>Logo and brand colors</li><li>Text and photos — or the copywriting option</li><li>User access to platform and domain (never passwords by email)</li><li>Codes for any tools you want placed (analytics, chat, booking)</li><li>One person for feedback within 3 business days</li></ul></article>
+    </div>
+    <div class="rail" aria-hidden="true"><div class="rail__line"><i id="railFill"></i></div>
+      <div class="rail__nodes"><span data-i="0"><b></b>Day 1</span><span data-i="1"><b></b>Day 3</span><span data-i="2"><b></b>Week 1</span><span data-i="3"><b></b>Week 2–4</span><span data-i="4"><b></b>Final week</span><span data-i="5"><b></b>Launch</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE (gantt) -->
+<section class="sec timeline" id="timeline" data-chapter="timeline">
+  <div class="sec__head">
+    <div class="kick"><span class="sec__num">02.1</span>What to expect</div><h2 class="split-h">Your timeline, <span class="dim">week by week.</span></h2>
+  </div>
+  <p class="lead split">Pick a package to see how long each phase takes, what I deliver, and what I need from you — so nothing comes as a surprise.</p>
+  <div class="tl">
+    <div class="tl__tabs" role="tablist">
+      <button class="chip" role="tab" data-tl="starter" data-cursor="Show">Starter · ~2 weeks</button>
+      <button class="chip on" role="tab" data-tl="business" data-cursor="Show">Business · 3–4 weeks</button>
+      <button class="chip" role="tab" data-tl="growth" data-cursor="Show">Growth · 5–6 weeks</button>
+    </div>
+    <div class="gantt" id="gantt"></div>
+    <p class="tl__swipe" aria-hidden="true">swipe to see every week <i>→</i></p>
+    <div class="tl__legend"><span><i class="lg lg--me"></i>I work on it</span><span data-tip="Steps that wait on you. Feedback within 3 business days keeps the timeline on track."><i class="lg lg--you"></i>Your turn (feedback, content)</span><span><i class="lg lg--ms"></i>Milestone</span></div>
+  </div>
+</section>
+
+<!-- 03 PACKAGES -->
+<section class="sec packages" id="packages" data-chapter="packages">
+  <div class="sec__head">
+    <div class="kick"><span class="sec__num">03</span>Pricing</div><h2 class="split-h">Packages &amp; savings</h2>
+  </div>
+  <p class="lead split">Fixed prices, already discounted against picking each item separately.</p>
+  <div class="pk" id="pk"></div>
+
+  <div class="cmp">
+    <div class="cmp__bars">
+      <h4 class="kick" data-tip="Typical US price ranges for a 5–15 page small-business website. Approximate, for comparison only.">Cheaper than hiring from the market</h4>
+      <div class="bar"><span>DIY template<em>your own time, no support</em></span><div class="bar__t"><i data-l="2.5" data-w="5"></i><u>$500–$1,500</u></div></div>
+      <div class="bar"><span>Freelancer<em>scope varies widely</em></span><div class="bar__t"><i data-l="10" data-w="20"></i><u>$2,000–$6,000</u></div></div>
+      <div class="bar bar--dark"><span>Agency<em>full service, longer timelines</em></span><div class="bar__t"><i data-l="30" data-w="66"></i><u>$6,000–$20,000+</u></div></div>
+      <div class="bar bar--me"><span>This proposal<em>fixed price</em></span><div class="bar__t"><i data-l="3.2" data-w="6.5"></i><u>$650–$1,950</u></div></div>
+      <p class="note">Typical US prices for a 5–15 page small-business website (approximate; scope differs between providers).</p>
+    </div>
+    <div class="cmp__big">
+      <div><b>$<span class="count" data-to="2750" data-sep="1">0</span></b><span data-tip="$4,000 freelancer quote minus the $1,250 Business package. Example figure.">saved on Business vs a typical $4,000 freelancer quote</span></div>
+      <div><b>$<span class="count" data-to="8750" data-sep="1">0</span></b><span data-tip="$10,000 agency project minus the $1,250 Business package. Example figure.">saved vs a typical $10,000 agency project</span></div>
+      <div class="disc"><span data-tip="Applies to the one-time build price of each site, not to monthly plans."><b>10%</b> off 2 sites</span><span data-tip="Applies to the one-time build price of each site, not to monthly plans."><b>15%</b> off 3+</span><span data-tip="Pay 10 months up front and get 12 months of Care."><b>2 months</b> free on yearly Care</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CONFIGURATOR -->
+<section class="sec build" id="build" data-chapter="build">
+  <div class="sec__head">
+    <div class="kick"><span class="sec__num">04</span>À la carte</div><h2 class="split-h">Build your <span class="dim">own.</span></h2>
+  </div>
+  <p class="lead split">Let Pip walk you through it, or pick every item yourself. Each item has its own price, your total updates as you go, and you can download it as a PDF quote.</p>
+
+  <div class="cg" id="cg">
+    <div class="cg__stage" id="cgStage">
+      <div class="cg__tag"><i></i>Pip · your quote assistant</div>
+      <div class="cg__live" aria-live="polite"><span data-tip="Updates with every answer. Download the PDF quote at the end for the full breakdown.">Live total</span><b id="cgTotal">$0</b><small id="cgMonthly"></small></div>
+      <div class="cg__floor" aria-hidden="true"></div>
+    </div>
+    <div class="cg__chat">
+      <div class="cg__top">
+        <div class="cg__prog" id="cgProg"><span>1 / 12</span><i><b></b></i></div>
+        <div class="cg__ctl"><button class="cg-link" id="cgBack" disabled data-cursor="Back">← Back</button><button class="cg-link" id="cgRestart" data-cursor="Reset">Start over</button></div>
+      </div>
+      <div class="cg__log" id="cgLog" aria-live="polite"></div>
+      <div class="cg__ans" id="cgAns"></div>
+    </div>
+  </div>
+
+  <div class="cfg__intro"><span class="kick">Prefer the full list?</span><p>Every item and option is below. Anything you choose with Pip is already ticked here.</p></div>
+
+  <div class="cfg">
+    <div class="cfg__main">
+      <div class="presets" role="group" aria-label="Start from">
+        <span class="kick">Start from</span>
+        <button class="chip" data-preset="starter" data-cursor="Load">Starter</button>
+        <button class="chip" data-preset="business" data-cursor="Load">Business</button>
+        <button class="chip" data-preset="growth" data-cursor="Load">Growth</button>
+        <button class="chip chip--ghost" data-preset="blank" data-cursor="Clear">Blank</button>
+      </div>
+
+      <div class="cats" id="cats"></div>
+
+      <div class="opts" id="opts"></div>
+
+      <div class="extras">
+        <div class="extra">
+          <div><b data-tip="For several brands or locations. The discount is on the one-time build; monthly plans are per site.">Number of websites</b><span>Ordering for several brands or locations? 10% off 2, 15% off 3 or more.</span></div>
+          <div class="step-q" data-sites><button aria-label="Fewer websites" data-d="-1">−</button><output id="sites">1</output><button aria-label="More websites" data-d="1">+</button></div>
+        </div>
+        <label class="extra extra--toggle" for="yearly" data-cursor="Toggle">
+          <div><b data-tip="Only applies if you choose a Care plan. Billed once a year, 2 months free.">Pay Care yearly</b><span>Two months free on any Care plan.</span></div>
+          <input type="checkbox" id="yearly"><i class="switch"></i>
+        </label>
+      </div>
+
+      <form class="client" id="clientForm" novalidate>
+        <div class="client__head">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg>
+          <div><h4 class="kick">Your details</h4><p>Fill this in so your name and message appear on the quote.</p></div>
+        </div>
+        <div class="client__grid">
+          <label><span>Your name</span><input id="cName" autocomplete="name" placeholder="Jane Doe"></label>
+          <label><span>Company</span><input id="cCompany" autocomplete="organization" placeholder="Company LLC"></label>
+          <label><span>Email (optional)</span><input id="cEmail" type="email" autocomplete="email" placeholder="you@company.com"></label>
+          <label class="client__msg"><span>Your message (optional)</span><textarea id="cMsg" rows="4" maxlength="1500" placeholder="Goals, deadline, websites you like, questions…"></textarea></label>
+        </div>
+        <div class="client__foot"><span>These details are printed on your quote.</span><button type="submit" class="btn btn--small" data-cursor="PDF">Add to quote &amp; download PDF</button></div>
+      </form>
+    </div>
+
+    <aside class="sum" id="sum" aria-label="Your quote">
+      <div class="sum__in">
+        <div class="sum__top"><span class="kick">Your quote</span><span class="sum__badge" id="badge">Custom</span></div>
+        <div class="sum__totals">
+          <div class="sum__row"><span data-tip="Paid 50% to start and 50% before launch. Excludes subscriptions and automation setup.">One-time</span><b class="sum__big" id="tOnce">$0</b></div>
+          <div class="sum__row sum__row--m"><span data-tip="Your hosting, domain management and Care choices. Cancel any time with 30 days' notice.">Monthly</span><b id="tMonthly">$0</b></div>
+        </div>
+        <div class="sum__save" id="tSave"></div>
+        <div class="sum__btns">
+          <button class="btn mag" id="pdfBtn" data-cursor="PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Download PDF quote</button>
+          <button class="btn btn--line" id="printBtn" data-cursor="Print">Print full proposal</button>
+        </div>
+        <details class="sum__det" id="sumDet">
+          <summary><span class="sum__pages"><b id="pagesN">0</b> pages · <b id="itemsN">0</b> items</span><i>View list</i></summary>
+          <ul class="sum__list" id="sumList"></ul>
+        </details>
+        <div class="sum__meta"><div class="sum__time" id="tTime"></div><div class="sum__cmp" id="tCmp"></div></div>
+        <div class="sum__foot"><p class="note" id="minNote"></p><button class="link-under" id="resetBtn" data-cursor="Reset">Reset</button></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 05 TERMS -->
+<section class="sec terms" id="terms" data-chapter="terms">
+  <div class="sec__head">
+    <div class="kick"><span class="sec__num">05</span>Agreement</div><h2 class="split-h">Terms, in <span class="dim">plain words.</span></h2>
+  </div>
+  <div class="acc" id="acc">
+    <details><summary data-cursor="Open">Payment<i></i></summary><p>50% to start, 50% before launch. Monthly options are billed monthly and can be cancelled with 30 days' notice.</p></details>
+    <details><summary data-cursor="Open">Revisions<i></i></summary><p>Two rounds on the design and two on the finished pages are included. Extra rounds are $50 each and always quoted first.</p></details>
+    <details><summary data-cursor="Open">Not included<i></i></summary><p>Automations and their setup: AI chatbots, email or SMS sequences, booking workflows, CRM pipelines, and SEO or ad tracking. The site is built ready for them, and I can place the code your tools give you. Also not included: platform or hosting subscriptions, domain fees, email accounts, paid stock photos and ad spend — unless you choose a managed option. These stay in your name and on your billing.</p></details>
+    <details><summary data-cursor="Open">Timeline<i></i></summary><p>Work starts once the deposit and your content arrive. Late feedback moves the launch date; I tell you the new date the same day.</p></details>
+    <details><summary data-cursor="Open">Ownership<i></i></summary><p>You own your domain, content and accounts. Logins are never kept from you, and you can move the site at any time.</p></details>
+    <details><summary data-cursor="Open">Access &amp; validity<i></i></summary><p>You add me as a user to your platform and domain — no passwords by email or chat. Quotes are valid for 30 days.</p></details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact" data-chapter="cta">
+  <h2 class="cta__big cta__big--tilt"><span class="sr-only">Let’s build it.</span><span class="line" aria-hidden="true"><span class="w"><span class="ch ch--b" data-c="L" style="--s:1.28;--y:0;--r:-4deg;--i:0;--t:0.000">L</span><span class="ch ch--l" data-c="e" style="--s:0.9;--y:-0.1;--r:3deg;--i:1;--t:0.083">e</span><span class="ch ch--b" data-c="t" style="--s:1.05;--y:0.04;--r:-2deg;--i:2;--t:0.167">t</span><span class="ch ch--l" data-c="’" style="--s:1;--y:-0.02;--r:6deg;--i:3;--t:0.250">’</span><span class="ch ch--o" data-c="s" style="--s:0.86;--y:0.05;--r:-3deg;--i:4;--t:0.333">s</span></span> <span class="w"><span class="ch ch--b" data-c="b" style="--s:1.3;--y:0.02;--r:3deg;--i:5;--t:0.417">b</span><span class="ch ch--l" data-c="u" style="--s:0.88;--y:-0.12;--r:-4deg;--i:6;--t:0.500">u</span><span class="ch ch--b" data-c="i" style="--s:1.12;--y:0.05;--r:2deg;--i:7;--t:0.583">i</span><span class="ch ch--o" data-c="l" style="--s:0.92;--y:-0.04;--r:-3deg;--i:8;--t:0.667">l</span><span class="ch ch--b" data-c="d" style="--s:1.22;--y:0.03;--r:4deg;--i:9;--t:0.750">d</span></span></span><span class="line dim" aria-hidden="true"><span class="w"><span class="ch ch--o" data-c="i" style="--s:1.25;--y:0;--r:-5deg;--i:10;--t:0.833">i</span><span class="ch ch--b" data-c="t" style="--s:1;--y:-0.1;--r:4deg;--i:11;--t:0.917">t</span><span class="ch ch--dot" data-c="." style="--s:1.5;--y:0;--r:0deg;--i:12;--t:1.000">.</span></span></span></h2>
+  <p class="cta__sub">Pip hands over the finished site. You keep the keys.</p>
+  <div class="cta__row">
+    <button class="btn btn--light mag" id="pdfBtn2" data-cursor="PDF">Download my quote</button>
+    <a class="btn btn--line-light mag" id="mailBtn" href="#" data-cursor="Write">Send it to me</a>
+  </div>
+  <footer class="foot"><span>© <span id="yr"></span> Gipre Naparan</span><span>Website design &amp; development</span><a href="#top" data-cursor="Top">Back to top ↑</a></footer>
+</section>
+
+</main>
+
+<!-- printable proposal (used by "Print full proposal") -->
+<div class="print" id="print" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollToPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js" defer></script>
+<script src="js/data.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
